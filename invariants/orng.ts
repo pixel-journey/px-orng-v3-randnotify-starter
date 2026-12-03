@@ -78,6 +78,11 @@ export function resolveJob(jobs: readonly Job[], ctx: NotifyContext): Job[] {
   return jobs.map((j) => (j.id === ctx.jobId ? { ...j, resolved: true } : j));
 }
 
+/** Count of jobs not yet resolved. Cap on total rows is still 32. */
+export function openJobCount(jobs: readonly Job[]): number {
+  return jobs.filter((j) => !j.resolved).length;
+}
+
 /**
  * Unsigned requestrand-shaped body for teaching — not sent.
  */
