@@ -5,6 +5,8 @@
 > **Catalog:** `px-contract-examples-vault` (private index; not this public course)  
 > **Path:** `px-contract-examples-vault` (private index; not this public course)
 
+A resolved job still uses a seat. After `32` rows, resolving one leaves `31` unresolved and the 33rd id is still refused. A signing word must be exactly `64` hex characters. [ROW-STAYS.md](ROW-STAYS.md).
+
 **Goal:** Teach a pending job and the callback gates around it: `dapp` must equal `self`, the caller must be the configured oracle, and a job resolves **once**.
 
 **Code under test:** `npm test` (unit + multi-job composition). Does not call `orng.wax`, spend RNG credits, or produce wasm. `requestrandBody` builds an unsigned action shape — it does not broadcast.
