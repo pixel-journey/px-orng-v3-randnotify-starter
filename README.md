@@ -61,3 +61,27 @@ npm test
 ```
 
 MIT — Pixel Journey
+
+
+## C++ Smart Contract (`contracts/src/px_orng_v3_starter.cpp`)
+
+This repository now includes a compiling Antelope / WAX C++17 contract (`px_orng_v3_starter`) built deterministically in CI via `waxteam/cdt:v5.0.3wax02-v4.1.0`.
+
+- **Status**: Educational example — not deployed on WAX mainnet and not audited.
+
+### Actions & Callback Gates
+
+- `request(assoc_id, player, signing_value)`: Player pays RAM to insert a pending job row and dispatches inline `orng.wax::requestrand(assoc_id, signing_value, get_self())`.
+- `receiverand(assoc_id, random_value)`: Enforces `require_auth("orng.wax"_n)` and resolves the job once.
+- `on_randnotify(dapp, assoc_id, random_value)` (`[[eosio::on_notify("orng.wax::randnotify")]]`): Verifies `get_first_receiver() == "orng.wax"_n` and `dapp == get_self()`, sharing the same idempotent `resolve_once` gate.
+- `clearjob(assoc_id)`: Reclaims RAM once a job is resolved.
+
+### Common Misconceptions
+
+- **"Any account can call `receiverand` if it knows `assoc_id`."** Only if you forget `require_auth("orng.wax"_n)`! Missing oracle auth lets any attacker spoof a winning `random_value`.
+- **"Using `current_time_point()` or transaction ID is good enough for value-bearing drops."** False. Block producers and callers can bias or grind those inputs; always use `orng.wax` VRF for value-bearing drops on WAX.
+
+### Read More
+
+- [WAX RNG (`orng.wax`) Smart Contract Tutorial](https://docs.wax.io/build/tutorials/create-wax-rng-smart-contract/rng_sample)
+- [WAX ORNG Repository](https://github.com/worldwide-asset-exchange/wax-orng)
